@@ -19,10 +19,6 @@ FedBIG operates through the following pipeline:
 ```
 FedBIG/
 ├── experiment_config.yaml          # Default hyperparameters
-├── experiments/
-│   └── run_all.sh                  # Multi-GPU experiment launcher
-├── scripts/
-│   └── run_experiment.py           # Experiment runner
 └── src/
     ├── attacks/
     │   ├── adaptive_attack.py      # Subspace-Camouflaged Backdoor (SCB)
@@ -84,11 +80,5 @@ Use `FedBIG_ABL_<mode>` to disable individual components:
 | `tukey_c_quantile` | 0.75 | Chi-squared quantile for Tukey threshold |
 | `ema_beta` | 0.9 | EMA smoothing coefficient |
 | `w_min` | 1e-5 | Minimum aggregation weight |
-
-## Running Experiments
-
-```bash
-bash experiments/run_all.sh
-```
 
 This launches all paper experiments across available GPUs with automatic job scheduling.
