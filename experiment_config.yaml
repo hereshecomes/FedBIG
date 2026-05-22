@@ -1,0 +1,61 @@
+experiment:
+  seed: 42
+  log_level: "INFO"
+
+federated_learning:
+  num_clients: 100
+  clients_per_round: 30
+
+  data_distribution:
+    iid: false
+    non_iid_alpha:
+      cifar10: 0.5
+      cifar100: 1.0
+      tinyimagenet: 1.0
+
+  total_rounds:
+    cifar10: 600
+    cifar100: 600
+    tinyimagenet: 600
+
+  learning_rates:
+    cifar10:
+      benign: 0.01
+    cifar100:
+      benign: 0.01
+    tinyimagenet:
+      benign: 0.01
+
+  local_epochs:
+    cifar10:
+      benign: 2
+      malicious: 2
+    cifar100:
+      benign: 2
+      malicious: 2
+    tinyimagenet:
+      benign: 2
+      malicious: 2
+
+  optimizer:
+    momentum: 0.9
+    weight_decay: 0.0005
+    gradient_clip: 5.0
+
+defenses:
+  FedBIG:
+    sketch_dim: 15
+    shrinkage_alpha: 0.6
+    lambda_reg: 0.01
+    tukey_c_quantile: 0.75
+    ema_beta: 0.9
+    w_min: 0.00001
+    use_ema: true
+    reuse_projection: true
+    seed: 42
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "asr"
+    - "defense_effectiveness"

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+.vscode/
+.idea/
+.env
+*.log
+wandb/
+runs/
+checkpoints/
+outputs/
